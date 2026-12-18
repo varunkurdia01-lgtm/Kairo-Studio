@@ -1,34 +1,25 @@
-# Kairo Studio 2.3
+# Kairo Studio 2.3.1
 
-Local AI upscaling for video and images on Windows. Choose Fast, Ultra or Native AI, preview a frame, adjust colors and export a batch. Video tools include audio controls, RIFE interpolation, trim and resume.
+[**Download Kairo Studio for Windows x64**](https://github.com/varunkurdia01-lgtm/Kairo-Studio/raw/refs/heads/main/Kairo-Studio-2.3-Windows-x64.zip)
 
-**[Download Kairo Studio 2.3 for Windows x64](https://github.com/varunkurdia01-lgtm/Kairo-Studio/raw/refs/heads/main/Kairo-Studio-2.3-Windows-x64.zip)**
+Local AI upscaling for video and images. Includes Color Studio, comparison tools, RIFE interpolation and batch exports. This update fixes the Torch import failure at step 34. The ZIP filename stays the same for existing links.
 
-Use the direct download above. If you use GitHub’s **Code → Download ZIP**, extract the inner Windows ZIP as well.
+## Install
+1. Extract the ZIP. Open **KairoSetup-2.3.1.exe**. This is an unsigned build. Check the archive checksum below before running it.
+2. Check the GPU shown, leave **Create a desktop shortcut** selected and click **Install**. Wait for **Open Kairo**. No terminal, system Python or separate compiler is needed.
+3. Start with **Anime Video Fast 4×**, **Fast** scaling, **Auto** tiles and **Original FPS**. Select TensorRT once to build a local engine. Check the model path below Size when using Native AI.
 
-## Getting started
+Windows 10/11 x64, a compatible NVIDIA CUDA GPU with a current driver and about 16 GB free space are recommended. The installer selects the NVIDIA GPU with the most VRAM reported by nvidia-smi. Auto tiles adapt to available memory. Intel-only and AMD-only laptops are unsupported. This build was developed on an RTX 3060 Laptop GPU with 6 GB VRAM.
 
-1. Extract the entire ZIP to a short, writable folder. Keep the files together.
-2. Open **KairoStudio.exe** and confirm the first-run download. The package includes Python. You do not need to build the app, install Python separately or run as administrator.
-3. Keep the setup window open. If interrupted, launch the EXE again in the same folder. After setup, image and video processing runs locally.
-4. Start with **Anime Video Fast 4×**, **Fast** scaling and **Original FPS**. Use **Compare frame** before a long export. Choose TensorRT once to build a cache for your own GPU.
+The first run downloads roughly 5 GB from the original component hosts. Windows curl runs in the background. Setup verifies SHA-256 hashes and installs locally under `%LOCALAPPDATA%\Programs\KairoStudio`. Reopen the installer to resume. See setup.log in that folder for details. If runtime DLLs are missing, check the [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). Keep your exports and settings when removing the application.
 
-## Requirements
+**Already on 2.3 and stopped at step 34?** Close the old error prompt and reopen KairoStudio.exe from the same extracted folder once to resume with the installed Torch libraries. The new installer uses a separate folder. A new installation may download dependencies again.
 
-- Windows 10 or 11 x64, Windows curl and a compatible NVIDIA CUDA GPU with an up-to-date driver. Tested on an RTX 3060 Laptop GPU with 6 GB VRAM. Other hardware may behave differently.
-- Internet for first setup, about 5 GB of downloads and 16 GB free space plus room for exports.
-- If DLLs are missing, check the [Microsoft Visual C++ x64 runtime](https://aka.ms/vs/17/release/vc_redist.x64.exe). For setup failures, see `setup-error.txt` in the extracted folder.
+## Source and credits
 
-## Verification
+The ZIP includes the application, installer and build sources under **Source**. For a developer rebuild, use Python 3.12 x64 on Windows with .NET Framework 4.x C# compiler and run `python build.py` in Source. The script verifies the embedded Python archive, builds the EXE and produces a fresh shareable ZIP. Keep private settings, caches, engine plans, logs and user media out of releases.
 
-This is an unsigned Windows build. Check the ZIP using PowerShell before running it.
+See Guide.txt, models/LICENSE.txt and downloads.json in Source for component credits, license notices and exact package URLs. Each dependency has its own terms. The installer retrieves PyTorch, NVIDIA TensorRT, Qt for Python, FFmpeg, Real-ESRGAN, Real-CUGAN, RIFE and other dependencies from PyPI, PyTorch, NVIDIA, GitHub and Hugging Face. Media processing stays local.
 
-```powershell
-Get-FileHash .\Kairo-Studio-2.3-Windows-x64.zip -Algorithm SHA256
-```
 
-Expected SHA-256 `6d8a2b4e57eb07b5f2b6ee0de209f0e8cd73a1d5169dd5f68a1b34416d6bcc7d`
-
-Setup verifies dependency downloads against the SHA-256 values in `downloads.json`. It retrieves third-party libraries and models from PyPI, PyTorch, NVIDIA, GitHub and Hugging Face. See **START HERE.txt** and **Guide.txt** for credits and component terms. Only load trusted models. Settings and recent file paths are saved in your extracted folder, so share the original download link.
-
-The extracted build was tested locally with a PNG and a short 60 fps MP4 with audio. The setup test reused local PyTorch and TensorRT libraries. A fresh download of those two large packages on another PC has not been tested.
+ZIP SHA-256 `c79c2481ad0af81d9f75f08c3040f54a6d8409a961a3b43820b9d1fd625b9da5`
